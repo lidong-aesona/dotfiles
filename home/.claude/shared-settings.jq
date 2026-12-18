@@ -1,9 +1,9 @@
-# Share portable preferences and every shared hook; preserve machine-local policy.
+# Share portable preferences, deny rules, plugins and every shared hook; preserve machine-local policy.
 . as $local
 | $shared[0] as $shared
 | ($shared | {
     statusLine,
-    enabledPlugins,
+    attribution,
     voice,
     voiceEnabled,
     skipDangerousModePermissionPrompt,
@@ -13,6 +13,10 @@
     modelSettings
   } | with_entries(select(.value != null))) as $portable
 | $local + $portable
+| reduce ("enabledPlugins", "extraKnownMarketplaces") as $key (.;
+    if $shared[$key] then .[$key] += $shared[$key] else . end)
+| reduce ($shared.permissions.deny // [])[] as $rule (.;
+    if (.permissions.deny // []) | index($rule) then . else .permissions.deny += [$rule] end)
 | reduce (($shared.hooks // {}) | to_entries[]) as $event (.;
     .hooks[$event.key] = (
       reduce $event.value[] as $hook

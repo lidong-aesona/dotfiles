@@ -102,7 +102,7 @@ git clone https://github.com/lidong-aesona/dotfiles.git ~/.dotfiles
 ```
 
 Auth, sessions, and Claude `settings.json` stay on each machine.
-`settings.json` names trusted repo paths, so the VM keeps its own file; a switch merges portable keys (including the 300k auto-compact window) and every shared hook into it, preserving local policy and other hooks.
+`settings.json` names trusted repo paths, so the VM keeps its own file; a switch merges portable keys (including the 300k auto-compact window) and every shared hook into it, preserving local policy and other hooks. The shared deny rules and plugins are added to its own.
 Pi `auth.json` is never linked.
 Skills are not in this public repo. From the Mac:
 
