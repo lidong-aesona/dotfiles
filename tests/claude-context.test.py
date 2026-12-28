@@ -161,6 +161,7 @@ class SharedSettingsTests(unittest.TestCase):
         self.assertNotIn("autoMode", merged)
         self.assertEqual(merged["permissions"], {"deny": shared["permissions"]["deny"]})
         self.assertEqual(merged["attribution"], shared["attribution"])
+        self.assertEqual(merged["cleanupPeriodDays"], shared["cleanupPeriodDays"])
 
     def test_shared_deny_rules_and_plugins_join_the_local_ones(self):
         shared = json.loads(SHARED.read_text())

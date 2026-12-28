@@ -10,6 +10,7 @@
     theme,
     agentPushNotifEnabled,
     autoCompactWindow,
+    cleanupPeriodDays,
     modelSettings
   } | with_entries(select(.value != null))) as $portable
 | $local + $portable
