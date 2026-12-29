@@ -142,6 +142,7 @@ class SharedSettingsTests(unittest.TestCase):
             "apiKeyHelper": "local-credential-helper",
             "hooks": {"SessionStart": [local_start], "Stop": local_stop},
             "theme": "old-theme",
+            "autoCompactWindow": 150000,
         }
         merged = self.merge(local)
         for key in ("autoMode", "apiKeyHelper"):
@@ -150,14 +151,14 @@ class SharedSettingsTests(unittest.TestCase):
         self.assertEqual(merged["hooks"]["Stop"], local_stop)
         self.assertEqual(merged["hooks"]["SessionStart"][0], local_start)
         self.assertEqual(len(merged["hooks"]["SessionStart"]), 2)
-        self.assertEqual(merged["autoCompactWindow"], json.loads(SHARED.read_text())["autoCompactWindow"])
+        self.assertNotIn("autoCompactWindow", merged)
         self.assertEqual(self.merge(merged), merged)
 
     def test_new_machine_gets_shared_settings_and_hook(self):
         merged = self.merge({})
         shared = json.loads(SHARED.read_text())
         self.assertEqual(merged["hooks"]["SessionStart"], shared["hooks"]["SessionStart"])
-        self.assertEqual(merged["autoCompactWindow"], json.loads(SHARED.read_text())["autoCompactWindow"])
+        self.assertNotIn("autoCompactWindow", merged)
         self.assertNotIn("autoMode", merged)
         self.assertEqual(merged["permissions"], {"deny": shared["permissions"]["deny"]})
         self.assertEqual(merged["attribution"], shared["attribution"])
