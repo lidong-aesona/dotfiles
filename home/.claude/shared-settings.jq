@@ -1,5 +1,6 @@
 # Share portable preferences, deny rules, plugins and every shared hook; preserve machine-local policy.
-. as $local
+# Drop the machine's own window first: without a shared one, Claude Code uses its automatic window.
+del(.autoCompactWindow) as $local
 | $shared[0] as $shared
 | ($shared | {
     statusLine,
